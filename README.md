@@ -1,4 +1,4 @@
-<img src="assets/project-os-app-icon.png" width="72" height="72" alt="Project OS icon">
+<img src="assets/bento-sync-app-icon.png" width="72" height="72" alt="Bento Sync icon">
 
 # Bento Sync
 
@@ -12,9 +12,37 @@ The idea was to keep the iPad useful with as little software as possible on the 
 
 ## One card per project
 
-The dashboard, called **Project OS**, gives each project its own color. Each synced card shows completed milestones, open issues, and one next action. Tap a card to see what changed and which decisions are final.
+Bento Sync gives each project its own color. Each synced card shows completed milestones, open issues, and one next action. Tap a card to see what changed and which decisions are final.
 
-For example, the card for a photo exhibit might say *Choose the twelve prints for the show.* Tap it and you can see that the venue is booked, the wall space is limited, and the print deadline is Friday. You can get straight back to choosing photos.
+[![Four project cards with milestones, open issues, and one next action each](assets/demo/bento-overview.png)](assets/demo/bento-dashboard.png)
+
+*These illustrations recreate the French interface of Bento Sync v0.11 with fictional projects. The preview shows four cards. [View all five projects](assets/demo/bento-dashboard.png).*
+
+<details>
+<summary>Follow Atlas from a project card to a field test</summary>
+
+Atlas is a hiking journal. Three of its six milestones are complete. The next step is to put the phone in airplane mode and check whether the route stays visible on the trail.
+
+![Atlas project view with the offline test, progress, and two open issues](assets/demo/bento-project.png)
+
+The prototype is ready. The team still needs to confirm access to the trail.
+
+![Atlas summary showing what is done, what is in progress, and what needs attention](assets/demo/bento-brief.png)
+
+The team chose one route and ten hikers for the first test. The map license still needs review.
+
+![Atlas milestone timeline, confirmed decisions, outstanding issue, and dated source](assets/demo/bento-history.png)
+
+</details>
+
+<details>
+<summary>View the iPad sign-in screen</summary>
+
+The viewer enters a six-digit PIN. The iPad does not need a ChatGPT session.
+
+![Private sign-in screen with a six-digit PIN field](assets/demo/bento-login.png)
+
+</details>
 
 ## Built for Safari on iOS 9
 
@@ -33,13 +61,13 @@ Apple's [iPad model guide](https://support.apple.com/en-us/108043) and [iOS 9 re
 
 1. An authorized ChatGPT workflow summarizes a project and sends the update through the Model Context Protocol (MCP).
 2. A Cloudflare Worker validates the update and saves a separate JSON file for each project in Cloudflare R2.
-3. Tap **Refresh** on the iPad to read the latest saved updates. The dashboard can change without a new deployment.
+3. Tap **Actualiser** (Refresh) on the iPad to read the latest saved updates. The dashboard can change without a new deployment.
 
-The iPad is a read-only display. Refresh retrieves saved information. It doesn't start a new AI summary. A recurring update schedule is configured separately from this repository.
+The iPad is a read-only display. The refresh button retrieves saved information. It doesn't start a new AI summary. A recurring update schedule is configured separately from this repository.
 
 ## Try the sample projects
 
-This repository contains the Project OS v0.11 source, five fictional sample projects, design assets, and [development notes in French](docs/). The dashboard itself is in French. Live project updates, credentials, and the original deployment ID are excluded.
+This repository contains the source for Bento Sync v0.11, five fictional sample projects, [design assets](docs/brand.md), and [development notes in French](docs/). The dashboard itself is in French. Live project updates, credentials, and the original deployment ID are excluded.
 
 The examples include a hiking journal, a community garden newsletter, a photo exhibit, a walking club, and a short film. To try the sync workflow, start with the [sample project update](docs/snapshot-example.md) for Atlas. Use a separate bucket for your own data.
 
@@ -58,10 +86,12 @@ The tests use in-memory storage and temporary test credentials. They exercise si
 
 ### Deployment notes
 
+Existing installations can keep their previous environment variables during migration. The Worker checks each `BENTO_SYNC_` setting first. After deploying this version, sign in again with your existing PIN. Project IDs, stored data, and MCP tool names are unchanged.
+
 - Replace the placeholder in the local hosting manifest with your own Sites project ID before building for deployment. Bind an R2 bucket as `BUCKET`.
-- Configure `PROJECT_OS_PASSWORD_SHA256` (the lowercase SHA-256 hex digest of the six-digit viewing PIN) and `PROJECT_OS_SESSION_KEY` (an independent secret) in the hosting environment.
-- For MCP, set `PROJECT_OS_MCP_OWNER_EMAIL` and optionally `PROJECT_OS_MCP_OWNER_USER_ID`. The [Worker](worker/index.js) relies on Sites to authenticate requests and supply verified identity headers. Keep `/mcp` behind that trusted gateway.
-- Leave `PROJECT_OS_UPDATE_TOKEN` unset unless you need the legacy Atlas update route. See the [sync notes](docs/mcp-sync-v05.md) and [dashboard design](docs/focus-dashboard-v011.md) for details.
+- Configure `BENTO_SYNC_PASSWORD_SHA256` (the lowercase SHA-256 hex digest of the six-digit viewing PIN) and `BENTO_SYNC_SESSION_KEY` (an independent secret) in the hosting environment.
+- For MCP, set `BENTO_SYNC_MCP_OWNER_EMAIL` and optionally `BENTO_SYNC_MCP_OWNER_USER_ID`. The [Worker](worker/index.js) relies on Sites to authenticate requests and supply verified identity headers. Keep `/mcp` behind that trusted gateway.
+- Leave `BENTO_SYNC_UPDATE_TOKEN` unset unless you need the legacy Atlas update route. See the [sync notes](docs/mcp-sync-v05.md) and [dashboard design](docs/focus-dashboard-v011.md) for details.
 
 ## License
 

@@ -3,7 +3,7 @@ import { createHash, randomInt } from "node:crypto";
 import { readFileSync } from "node:fs";
 import site from "../worker/index.js";
 
-const base = "https://project-os.example";
+const base = "https://bento-sync.example";
 const code = String(randomInt(100000, 1000000));
 const records = new Map();
 const bucket = {
@@ -15,10 +15,10 @@ const bucket = {
   async delete(key) { records.delete(key); },
 };
 const env = {
-  PROJECT_OS_PASSWORD_SHA256: createHash("sha256").update(code).digest("hex"),
-  PROJECT_OS_SESSION_KEY: "local-tests-only-signing-key-not-for-production",
-  PROJECT_OS_UPDATE_TOKEN: "local-tests-only-editor-token",
-  PROJECT_OS_MCP_OWNER_EMAIL: "owner@example.test",
+  BENTO_SYNC_PASSWORD_SHA256: createHash("sha256").update(code).digest("hex"),
+  BENTO_SYNC_SESSION_KEY: "local-tests-only-signing-key-not-for-production",
+  BENTO_SYNC_UPDATE_TOKEN: "local-tests-only-editor-token",
+  BENTO_SYNC_MCP_OWNER_EMAIL: "owner@example.test",
   BUCKET: bucket,
 };
 
@@ -34,26 +34,34 @@ assert.match(loginPage, /6 chiffres/);
 assert.match(loginPage, /inputmode="numeric"/);
 assert.match(loginPage, /target="_blank"/);
 assert.match(loginPage, /login-hero/);
-assert.match(loginPage, /Bento Console/);
+assert.match(loginPage, /apple-mobile-web-app-title" content="Bento Sync"/);
+assert.match(loginPage, /Ouvrir Bento Sync/);
+assert.match(loginPage, /Accès privé — Bento Sync/);
 assert.match(loginPage, /class="brand-icon"/);
 assert.match(loginPage, /rel="apple-touch-icon" sizes="180x180"/);
-assert.match(loginPage, /href="\/brand\/project-os-mark.svg"/);
-const mark = await visit("/brand/project-os-mark.svg");
+assert.match(loginPage, /href="\/brand\/bento-sync-mark.svg"/);
+const mark = await visit("/brand/bento-sync-mark.svg");
 assert.equal(mark.status, 200);
 assert.match(mark.headers.get("content-type"), /image\/svg\+xml/);
 const markSVG = await mark.text();
+assert.equal(markSVG, readFileSync(new URL("../assets/bento-sync-mark.svg",import.meta.url), "utf8").trim());
+const shapes = markSVG.split("</title>")[1].split("</svg>")[0];
+assert.ok(loginPage.includes(shapes));
+for (const variant of ["app-icon", "lockup-dark"]) {
+  assert.ok(readFileSync(new URL("../assets/bento-sync-" + variant + ".svg",import.meta.url), "utf8").includes(shapes));
+}
 assert.match(markSVG, /viewBox="0 0 112 124"/);
 assert.match(markSVG, /fill="#FFD728"/);
 assert.match(markSVG, /fill="#58BFFA"/);
 const iPadIcon = await visit("/apple-touch-icon.png");
 assert.equal(iPadIcon.status, 200);
 assert.equal(iPadIcon.headers.get("content-type"), "image/png");
-assert.deepEqual(Buffer.from(await iPadIcon.arrayBuffer()),readFileSync(new URL("../assets/project-os-app-icon.png",import.meta.url)));
+assert.deepEqual(Buffer.from(await iPadIcon.arrayBuffer()),readFileSync(new URL("../assets/bento-sync-app-icon.png",import.meta.url)));
 const iPadIconHead = await visit("/apple-touch-icon.png",{method:"HEAD"});
 assert.equal(iPadIconHead.status, 200);
 assert.equal(await iPadIconHead.text(), "");
 assert.equal((await visit("/p/atlas")).status, 200);
-assert.doesNotMatch(await (await visit("/p/atlas")).text(), /Timeline du projet/);
+assert.doesNotMatch(await (await visit("/p/atlas")).text(), /Historique et décisions/);
 
 const failed = await visit("/login", {
   method: "POST",
@@ -83,7 +91,13 @@ const login = await visit("/login", {
 assert.equal(login.status, 303);
 assert.equal(login.headers.get("location"), "/");
 const cookie = login.headers.get("set-cookie").split(";")[0];
-assert.match(cookie, /^project_os_session=/);
+assert.match(cookie, /^bento_sync_session=/);
+// A deployment can switch its hosting settings one at a time.
+const previousBindings = Object.fromEntries(Object.entries(env).map(([key, value]) =>
+  [key.replace(/^BENTO_SYNC_/, "PROJECT_OS_"), value]));
+const readWith = (bindings) => site.fetch(new Request(base + "/", { headers: { cookie } }), bindings);
+assert.match(await (await readWith(previousBindings)).text(), /Vue d’ensemble — Bento Sync/);
+assert.match(await (await readWith({...previousBindings, BENTO_SYNC_SESSION_KEY:"test-only-rotation"})).text(), /Accès privé — Bento Sync/);
 assert.match(login.headers.get("set-cookie"), /HttpOnly; Secure/);
 assert.match(login.headers.get("set-cookie"), /SameSite=None; Partitioned/);
 
@@ -91,12 +105,14 @@ const headers = { cookie };
 const home = await visit("/", { headers });
 const homepage = await home.text();
 assert.equal(home.status, 200);
-assert.match(homepage, /Vue d’ensemble/);
+assert.match(homepage, /Vue d’ensemble — Bento Sync/);
+assert.ok(homepage.includes(shapes));
+assert.match(homepage, /Actualiser/);
 assert.match(homepage, /href="\/p\/atlas"/);
 assert.doesNotMatch(homepage, /<script/i);
 assert.match(homepage, /class="console"/);
 assert.match(homepage, /class="brand-icon"/);
-assert.match(homepage, /BENTO CONSOLE \/ V0\.11/);
+assert.match(homepage, /class="topnote">V0\.11/);
 assert.match(homepage, /L’essentiel en un coup d’œil/);
 assert.match(homepage, /dashboard-stats/);
 assert.match(homepage, /tile-icon/);
@@ -158,9 +174,11 @@ const live = await visit("/p/atlas?refresh=1", { headers });
 const liveHTML = await live.text();
 assert.match(liveHTML,/Tester le parcours complet/);
 assert.match(liveHTML,/Premier test de données/);
-assert.match(liveHTML,/Refresh effectué/);
+assert.match(liveHTML,/Actualisation effectuée/);
 assert.match(liveHTML,/hero-panel" style="background:#58bffa"/);
 assert.match(liveHTML,/1 \/ 2/);
+assert.match(liveHTML,/>jalon validé</);
+assert.match(liveHTML,/>point signalé</);
 assert.match(liveHTML,/Décisions confirmées/);
 assert.match(liveHTML,/Source des informations/);
 assert.match(liveHTML,/État au 16\/11\/2026/);
@@ -172,7 +190,7 @@ assert.match(liveHTML,/Étapes clés/);
 assert.match(liveHTML,/Historique et décisions/);
 assert.match(liveHTML,/href="#historique"/);
 const refreshedHome = await (await visit("/?refresh=1", { headers })).text();
-assert.match(refreshedHome,/Refresh effectué/);
+assert.match(refreshedHome,/Actualisation effectuée/);
 assert.match(refreshedHome,/Tester le parcours complet/);
 assert.match(refreshedHome,/1 projet synchronisé sur 5/);
 snapshot.next_action = "Action modifiée sans republication";
@@ -197,12 +215,15 @@ const discover = await mcp("server/discover");
 assert.equal(discover.status, 200);
 assert.deepEqual((await discover.json()).result.supportedVersions,["2026-07-28"]);
 const listed = await mcp("tools/list");
-assert.deepEqual((await listed.json()).result.tools.map(tool => tool.name),["update_project_status","get_project_status"]);
+const tools = (await listed.json()).result.tools;
+for (const tool of tools) assert.match(tool.description, /Bento Sync/);
+assert.ok(tools[0].description.includes("Lanterne"));
+assert.deepEqual(tools.map(tool => tool.name),["update_project_status","get_project_status"]);
 const ownerIdentity = {
   "oai-authenticated-user-email": "owner@example.test",
   "oai-authenticated-user-id": "site-scoped-owner-id"
 };
-snapshot.next_action = "Mise à jour par ChatGPT, puis Refresh iPad";
+snapshot.next_action = "Mise à jour par ChatGPT, puis actualisation sur iPad";
 const updateParams = {name:"update_project_status",arguments:{project_id:"atlas",snapshot}};
 const withoutIdentity = await mcp("tools/call",updateParams);
 assert.equal((await withoutIdentity.json()).result.isError,true);
@@ -231,14 +252,14 @@ assert.equal((await mcpRead.json()).result.structuredContent.snapshot.next_actio
 const mcpDeniedRead = await mcp("tools/call",{name:"get_project_status",arguments:{} });
 assert.equal((await mcpDeniedRead.json()).result.isError,true);
 const mcpRefreshHTML = await (await visit("/p/atlas?refresh=1",{headers})).text();
-assert.match(mcpRefreshHTML,/Mise à jour par ChatGPT, puis Refresh iPad/);
+assert.match(mcpRefreshHTML,/Mise à jour par ChatGPT, puis actualisation sur iPad/);
 assert.doesNotMatch(mcpRefreshHTML,/Action modifiée sans republication/);
-env.PROJECT_OS_MCP_OWNER_USER_ID = "site-scoped-owner-id";
+env.BENTO_SYNC_MCP_OWNER_USER_ID = "site-scoped-owner-id";
 const wrongScopedId = await mcp("tools/call",updateParams,{
   ...ownerIdentity,"oai-authenticated-user-id":"other-site-user-id"
 });
 assert.equal((await wrongScopedId.json()).result.isError,true);
-delete env.PROJECT_OS_MCP_OWNER_USER_ID;
+delete env.BENTO_SYNC_MCP_OWNER_USER_ID;
 
 for (const id of ["canopee", "escale", "boussole", "lanterne"]) {
   const page = await visit("/p/" + id, { headers });
@@ -248,7 +269,7 @@ for (const id of ["canopee", "escale", "boussole", "lanterne"]) {
   assert.match(text, /Non synchronisé/);
   assert.match(text, /Progression réelle/);
   const refreshed = await visit("/p/" + id + "?refresh=1", { headers });
-  assert.match(await refreshed.text(), /Refresh reçu/);
+  assert.match(await refreshed.text(), /Actualisation demandée/);
 }
 
 // Une deuxième fiche réelle doit être indépendante d'Atlas et privée à l'écriture.
@@ -286,12 +307,12 @@ assert.equal(atlasAfterCanopéeJSON.result.structuredContent.snapshot.next_actio
 const liveCanopée = await (await visit("/p/canopee?refresh=1",{headers})).text();
 assert.match(liveCanopée,/Choisir le nom de la newsletter Canopée/);
 assert.match(liveCanopée,/Dernières évolutions/);
-assert.match(liveCanopée,/Refresh effectué/);
+assert.match(liveCanopée,/Actualisation effectuée/);
 assert.doesNotMatch(liveCanopée,/Données fictives/);
 const twoProjects = await (await visit("/?refresh=1",{headers})).text();
 assert.match(twoProjects,/2 projets synchronisés sur 5/);
 assert.match(twoProjects,/Choisir le nom de la newsletter Canopée/);
-assert.match(twoProjects,/Mise à jour par ChatGPT, puis Refresh iPad/);
+assert.match(twoProjects,/Mise à jour par ChatGPT, puis actualisation sur iPad/);
 assert.match(twoProjects,/project-tile yellow/);
 assert.match(twoProjects,/project-tile purple/);
 
@@ -313,7 +334,7 @@ for (const id of ["escale", "boussole", "lanterne"]) {
   assert.equal((await read.json()).result.structuredContent.snapshot.next_action,payload.next_action);
   const detail = await (await visit("/p/" + id + "?refresh=1",{headers})).text();
   assert.match(detail,new RegExp("Action propre à " + id));
-  assert.match(detail,/Refresh effectué/);
+  assert.match(detail,/Actualisation effectuée/);
 }
 const fiveProjects = await (await visit("/?refresh=1",{headers})).text();
 assert.match(fiveProjects,/5 projets synchronisés sur 5/);
@@ -343,4 +364,4 @@ assert.equal(missing.status, 404);
 const logout = await visit("/logout", { method: "POST", headers });
 assert.equal(logout.status, 303);
 assert.match(logout.headers.get("set-cookie"), /Max-Age=0/);
-console.log("Tests OK: Bento iOS 9, PIN, R2 cinq projets, API Atlas rétrocompatible, MCP owner-only et Refresh.");
+console.log("Tests OK: Bento Sync iOS 9, PIN, R2 cinq projets, API Atlas rétrocompatible, MCP owner-only et actualisation.");

@@ -1,4 +1,4 @@
-// Project OS V0.11 — lecture rapide Bento sur les cinq projets. HTML serveur et CSS Safari iOS 9.
+// Bento Sync V0.11 — lecture rapide des cinq projets. HTML serveur et CSS Safari iOS 9.
 // Les données statiques ci-dessous restent des exemples de démonstration.
 
 const projects = [
@@ -37,26 +37,17 @@ const projects = [
 // Liste fermée : aucun identifiant externe ne peut choisir une clé R2 arbitraire.
 const PROJECT_IDS = projects.map(function(p) { return p.id; });
 
-// Monogramme « P » de Bento Console — géométrie commune aux SVG source et à
-// l'icône iPad. Inline SVG : aucun téléchargement additionnel pour l'en-tête.
-const BRAND_SHAPES = '<g fill="#080808">' +
-  '<rect x="2" y="2" width="38" height="120" rx="14"/>' +
-  '<rect x="29" y="2" width="81" height="72" rx="19"/>' +
-  '<rect x="29" y="63" width="62" height="40" rx="15"/></g>' +
-  '<rect x="10" y="10" width="23" height="27" rx="7" fill="#FFD728"/>' +
-  '<rect x="10" y="46" width="23" height="27" rx="7" fill="#FF972E"/>' +
-  '<rect x="10" y="82" width="23" height="31" rx="7" fill="#FF5236"/>' +
-  '<rect x="41" y="10" width="61" height="54" rx="15" fill="#58BFFA"/>' +
-  '<rect x="41" y="72" width="42" height="23" rx="9" fill="#58BFFA"/>';
+// Monogramme B commun à l’interface et aux fichiers SVG de Bento Sync.
+const BRAND_SHAPES = '<path fill="#080808" d="M17 2H69C92 2 103 14 103 34Q103 51 90 57Q110 64 110 88C110 109 96 122 73 122H17Q3 122 3 108V16Q3 2 17 2Z"/><path fill="#58BFFA" d="M50 10H69C85 10 94 18 94 34S86 54 72 54H50Q40 54 40 44V20Q40 10 50 10ZM50 63H72C91 63 101 72 101 88S91 113 73 113H50Q40 113 40 103V73Q40 63 50 63Z"/><rect x="11" y="10" width="22" height="27" rx="7" fill="#FFD728"/><rect x="11" y="45" width="22" height="28" rx="7" fill="#FF972E"/><rect x="11" y="81" width="22" height="32" rx="7" fill="#FF5236"/>';
 
 function brandMark(inline) {
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 124"' +
-    (inline ? ' class="brand-icon" aria-hidden="true" focusable="false"' : ' role="img" aria-label="P modulaire de Project OS"') + '>' +
-    (inline ? '' : '<title>Project OS — symbole Bento</title>') + BRAND_SHAPES + '</svg>';
+    (inline ? ' class="brand-icon" aria-hidden="true" focusable="false">' : ' role="img" aria-label="Bento Sync"><title>Bento Sync</title>') +
+    BRAND_SHAPES + '</svg>';
 }
 
-// PNG pré-rendu depuis assets/project-os-app-icon.svg (180 × 180).
-const APP_ICON_PNG_BASE64 = 'iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAFU9JREFUeJzt3Xl8FPXdB/DPb3Znd5PdkBtyUI4kciSBAgoIcgSpKFhBKI0RhMf2VShHbe3x0HpUq1alT49HfTSx1tZHjoBUQCvg81A14RAUlaNyCaQEH5JA7mM3x16/5w/ARkx2dnZndmaW7/sfX+wOv/kEPwwzuzO/H+OcI5JmvQ1rQox3LOc8lwkYyjkfysEGMAY7OBJx6b+WiIYioWFwg8MFhibO4WLgn3Owk4zjFGPseHOH+aMdM9EV0UiRKHRRuTufcWE2GL8ZwEQAMarvlGiPoZ1x7OOclTH43yydZjmm+i7VKvSCd9EPJs/dHFgMYLQqOyHGwnCQcaw1u8XSNTNQq8oulC70wvc6B/pNpp+AYwnoSEx6wuCGH68JJv8T66dYTys6tFKFvvvv7RkQxacALARgVmRQEu08jGOdySw+tHYyapQYMOxCTyuHuR88KxnD4+Doo0Qocs1xAeyJCzD/vqwA3nAGCqvQRbvdw+FnpQwYFU4IQi47xMAXlBZYToY6gBDqb7x7l2cR87MDVGaioNEc7OCCcs/3Qh1A9hH68ilGCQNC3ikhkhheusDFlXJPQWQVevY2xNod7k0Au112QEJk49tcTstdf/sm2oP9HUEXeuFeJPp9nm3gmBhyPkLke18wi3esn4SmYDYOqtCF+xFj6vLsBDAp3HSEhOBD0S1OXzMDLqkNJS8KC/8Kk9DlLQWVmWhnvMfifm1aufT3G5KFFlI9LzLwO5XJRUio2O394HlecqtApxwLdrnv5pyVKpqLkHAwLN4wVVzb69u9Fbro3a4hgkn4mANxqoUjRD4XF/jYjVMsJ3p6s8dTjmnlMMMkvEZlJjpkZ5ytK/wrTD292WOh05jnPvoGkOgWxxhzX8+Knt76yilHYTnSTPCcBBAfiWyEhIShFW7P8A23xFZ3f/krR2gTPKtBZSZ6x9EHFvGJq1/+0hG68J3OASaz6QwAMZLZCAmRB/AN2VBgq7zywpeO0Caz6QFQmYlxiIDpZ91f+OIIvXgn+nosnnMAbFokIyREnaJbHHjlGcUvjtAeq2chqMzEeGxui+fuK7/41ykHxyJN4hASJoZ/dZdxzlH4rjvXZGKqz5lAiFo4+IiNBZajAgAIJmGu1oEICY/wTeDyKQcDn6ZtGELCw5h/GgCwmTu4NT7G0wSaFIYYGUN7S7uYJCTEeMeCykyMjiM23uq93gzwPK2zyMI5ms8cRvW+bWg8th+dTRfRWV8Nb6fk0zkAALPNDltKBmyJ/ZCcPxHpE25HQs4ogLGgfn9LxRHUHd6FxpMfwVVVgfa68/B1uuD3esL5qSJKMIsw2eyITe0Pe2Y2koaPQ+rXpyI+e6TW0cLCBJ7Lit5z/wEMP9Y6jCTOUbV7C46veQKu6n8qOrQjMxvDF/8SmZPn9lhsT3srKrf/Gef+dy2cVWcU3beeOPpfh4G3LsKgWd+FGGvESbD479hd5V3bGWeztI4SiLOqAh+v/g6azxxWdT8JQ8Zg7M//AntGFgDA7/Wg4o0XcGrj7+Fxtai6bz0RHQkYWvQzZM1ZDsFsnDshONhb7K4y9z8YMELrML1pOPo+Pvz1Irhb6iOyP9GRiHEP/jesSWn4ePV30Fp5PCL71aP4wXm44RevIG7AMK2jBIfhH6yozF0JYKDWWXpSd6gM+x+ZH/HzU8FkBjOZ4HNHdPJ5XTLb7Lj+319C+sQ7tI4SjLMCmD4fs2q/cA4frf6uJhdbfp+XynyZt9OFA08uxuc712kdJRhxAgCH1im+gnMceGox3K0NWichALjfh0PP3oeafdu0jiIlTtDjAj3nd21G8+lDWscg3XC/D5/8dgnaPg95pttIsLKiMndkl8GSwjneWTIGzqoKyU37JpmwckEf3DYpBtkDzLDHSM8O7Orwo+L/vHh7dweKN7SittGnROovMMGE5LwJSJ8wC0m5NyI2bSBEe4Kmnxb4vR54XM1or6lEw/EPULN/BxqPfwDul/+zx2eNQMFzu8BM+lykQXeFbj51EOU/KpDcbv4MO0oeTYYjNuQprtHm8mP54/XYvDPoyS17ZbLGIvvOFciZtxKWPslhj6c2d0s9zmx9ARVvlMDXJe/nH7H0KWTP/YFKycITehtUUr1/u+Q282fYsWZ1alhlBoA4u4C1q/ti3i2xYY2TOfVbuOUvh5F77yOGKDMAWOJTkHvvo7jlz4cufaEkw8nS38Lb3qZSsvDortCNx/YHfL9vkgkljyYH+021JMaAFx9NQWpSCH8UjGHYPQ9g7C9egS0pTZlAEWZLTsfYB1/FiGW/ARN6nLvlKzzOJlS+/YrKyUKju0J3NFQHfH/lgj5hH5mvFmcXsKJI3swNTDBh3ENrMWzhA4pm0Ur2nOUY++CrYCy4P9tzO3udXk5Tuit0V1Pg9RhnTlbnxsBZU+WNm/edXyHjptmqZNFKxk2zkXvvI0Ft2/b5Z2g5e1TlRPLprtDeDmfA9wf3V+fqOkvGuJlTv4Wc+T9SJYfWriv8SdDn1PWHd6mcRj7dFVqK0qcbcsc1WWOQ/70nVcmgFyOW/QYmq/SFcuOJAxFII4/hCq217Lk/QExKhtYxVGVLSkPWnGWS2+nxVloqtAxMMCFnbo+TXkadnHkrJT/16KgPfAGvBSq0DMn5Ew3zOXO4rPGpSModH3AbqesdLVChZUi/UdfPQSgufULg5Sj9Hv3dkUiFlkHqiBVtkoaP0zqCbFRoGexpg7SOEFH29MFaR5CNCi2D2W7EB0dDJ9qNN+89FVoGway7W8dVJYhWrSPIRoUmUYUKTaIKFZpEFSo0iSqGK7Sz3a/KuK1OdcYlkWW4Qp8971Vl3MpqdcYlkWW4Qu/Y3aHKuNt3hf+gLNGe4QpdvKEVbS5lTw9anX4Ub2hVdEyiDcMVurbRh+WP14MrNPkC58Cyx+pR30Tn0NHAcIUGgM0723HPz2vDPlK3Ov1YuKoWW9+h041ooc/pb4Kw5e/t2PPJeawoisfMKTHI/po5qMeonO2XZk7asbsdxRta6cgcZQxbaACoa/TjseImPFbcpHUUohOGPOUgpDdUaBJVqNAkqlChSVShQpOoQoUmUYUKTaIKFZpEFUN/sdI3zoSVUxJx23A7slNE2K1BrLHS5UdFgwdvH3OheE8TatuUXWOFaMuwhZ4/Og4ld/WDI4gSd2e3ChiZYcXIDCtWTE7A8tcuYvNhfS6vQOQzZKHnj47DmkXpYS9LEWcTsHZxOjjn2HJEf/O0EfkMdw7dN86Ekrv6KbvGSlEaUh3S64v4vW5ldmoQepy7TorhCr1ySqLs0wwpcTYBK6YkSm7ndV1bDwF4XC1aR5DNcIWemWtXZdxZedLjumrOqrJvvXJV/1PrCLIZrtCDk9VZkTUriHEbT3yoyr71qvG48X5ewxVa6dMNOeNW75NeFDSaBLMIqt4YrtBaajz+Adwt9VrHiIiuljo0nfxI6xiyUaFl4H4fzmx9QesYEXH69eckF7fX4+ykVGiZKt4oRkddldYxVNXZUIOzb/1JcjtzjCMCaeShQsvk6+rA0Zcf0jqGejjHP15cBV+X9JPwelzejgodgqrdW3D69We0jqGKU5t+j+q9bwa1rSMzR+U08lGhQ3T8L78K+n+8UVTvfRMnXv110NvrcRElKnSIOPfjwFOLcXL901BsGicNVbxZgo+e+jdwHvw8JSlfn6piotAY8uYk3eAcJ9c9jbZzJ5G/9GldnlNK6airwqcv/UL2vzZxA4YifnCeSqlCR4VWQNWerbhw4H+QNWc5cuathDU+VetIkrpa6nDm9f/CP9/6I3xd8md0HXjrYhVShY8KrRBfVwdOb/oDzrz+LJJyxyP9xllIyr0R9vRBEB0Jmq6g5fe64XE2w1VzFo3HPkDNBzvQeOKA5OfMvREdiRh0273KhlQIFVph3O9Dw9F9aDi6T+soqhm28Ocwx8ZpHaNHdFFIZInPHomsO5ZqHaNXhiu0s0ulNVY66dlCKWabHTes+jOYSb//sBuu0GcbPKqMW9lIa6wEwgQTrl/1MuIGDNU6SkCGK/SOYy5Vxt1+lJ4p7A0TTBh9//NIn3C71lEkGa7QxXua0Nap8BornT4U725WdMxoYY5xYNzD6zDgloVaRwmK4Qpd2+bD8tcuKrvGysaLqHfROfTV4rNHouC5XYY4Ml+h37P7ADYfbgPnHC8WpSHOFvrfydZOH5ZtvIitNIXBl1jikjB0wSpk3bFU1xeAPTFW2m62HHFiT8VZrJiSiJm5l2ZOCuYxKmeXHxX1Huw45kTx7uawj8x9x0xHxuQ7kZI/EbaUDJht6jzEe4W304WOuio0HNuP6j1bUXvwPcXGjhswDANvXYRBt92r28+ZpbCiMreu7qx5Y2YfrSMExdH/Ooy+/3kk503QNEfD0X049Ox9cJ4/HfTvEcwWmGMciEnNhCMzB0m545E6qgB9BuWqmDQyqNAhSBk5GeN+uR4WR4LWUQAAbmczDjy+APWf7pXcNmfefchf8mQEUmnDcBeFWov72hBdlRkALI4EjH+kNKgb7htPHIhAIu1QoWUaff/zuirzFaIjAaPvf15yu2ifLIcKLUPfMdORlHuj1jF6lZw/EamjpwXcxojTe8lBhZYhc+o8rSNIypw8N+D7RpyAUQ4qtAzJOj46X5GcP1HrCJqiQstgS07XOoIkIz4GpiQqtAx6nFjlakbIqCbDflMIAH0tZqwcnILbUuOQHWuF3RzEGitePyo63Hj7YiuKK+tR66bbRqOJYQs9Pz0eJSP6w2GWnnm/O7tZwMg4G0bG2bBiUDKWf3oem2ui+8r/WmLIU4756fFYM3qg7DJfLc5swtrRAzEvLV6hZERrhit0X4sZJSP6Q6ElVsAAvDiyP1Ithv3HinRjuEKvHJwS9pH5anFmE1YMSpHcztuh/9tMPe3X1jowVzNcoWemqnNb46x+0jdFdTbUqLJvJXU2XNA6gqYMV+jBsepM2JIVI73GSr0B5tqQuuNOj5OUK8lwhVb6dEPOuNV7tqqybyVV73kj4PuiPbovgA1XaC3VHnwP9Ud2ax2jVw1H30fd4fKA29gzsiITRiNUaJkOP/9juJ36e0Lc42zGoWd+ILmdHud0VhIVWibn+dM48PgCeHRUao+zGR8+vgDOqgrJbTMM9AR3KKjQIaj/dC923X9zUI88RSbLtKCyWONTkThsbARSaYe+TQiRs+oM9q6ahdTR05A5+U4k501ETGqm6jcHeTucl5/63oeq3Vslz5m7u27+D8EEdS6q9YIKHaa6Q2WoO1SmdQxJtuR0DL5jidYxVEenHNcCxjBy2X/AZI3VOonqqNDXgCGFP0XGpDlax4gIKnSUy5g0B8MXP6x1jIihc+golj1nOfKXPg0mXDvHLSp0FIpJzcSIpauvmdOM7qjQUcQan4qc+fch647vw2SN0TqOJqjQQcr51g/RePwDuGoq4XE2w+91a5pHMFsgOhJgTx+MpLwbLy0jN3xc1H/OLIUKHaT87wW/BjbRzrVztUCuCVRoElUMV2inV521UFo9tMZKNDBcoc+2q3MxVtmpzvqHJLJ0V2ipu9V21Lapst/tF3t/WlqM1f+qAuQS3RXaltQv4PvFlfVoU/i0o9XjQ3FlXe+ZktMU3R9Rjw4LHXiGz1q3F8s/PQ+lFobhAJZ9eh717t7/kliTqNBGobtCBzO/8eaaFtxz8FzYR+pWjw8LD57D1guB57ZLyb8prP2QyNFdoYNdtXTLhRbklX+G1WdqcaS1M+hPP5xeH460duLpM7XI23VSssxyMhHt6W5ZN3COd5aMCeqBz0hwZObgG3/6BGBKzaZH1KS7IzQYw/DFv9Q6xRdy732UymwgAhi0vcumB5mT5yJhyBitYyBx6A3IuGm21jFI8LoEAPqbUpMxjHvgVVj6JGsWQXQk4oZVL9PR2VjaBHCo801FmGLTBmLsA69AMEtPoqg0wSxi/MNro37arCjUJnBAtxMKp44qwE1PvwVLvPTczUoRHYmY8MRmpHx9SsT2SRTTKjDwz7VOEUhy/kRM/cM7SBxyver7Shx6AwqeK0fqqALV90VUwNg5gTH2mdY5pNgzsjD1mfcw9sFX4cjMVnx8R2YOxj24BlP/813Y0wcrPj6JDOb3f2YGxymtgwSFMWROnovMSXeiueIIavZvR8Ox/ehqvICOuip4O11BDWO22RGTmglrUhqS8yYiY+LtiM8aSRd/0YCxU2aAHYNid0ZEAGNIyBmFhJxRWichOsP97LjgrTMfAEO71mEICQtDe0uX+RNh07fhZhz6XzyEkAA453t2zLz0xQo4Z/qfPpOQABiEMuDyvRw+vz/wSjOE6Bzj/m3A5UJvmm45DuCQpokICd3HpdMsx4Dud9sxrNUsDiHh4P/q7heFFrvE9QA6NQlESOg6RY+48covvij0mhmoBccr2mQiJGQvr5mB2iu/+NIN/j6fb7Ue748mpBcewe/7XfcXvlToTd+wfc78WB/ZTISEhgOvrr/Zdq77a199BMsvPsAB/awqSUhPGFpFk/jI1S9/pdCl03ERwK8ikYmQUHGOh9ZORs3Vr/f4kOxFiC+APpcm+vWJv04s6emNHgtdVgCvIPjvYtDn41nkmuZk4Pds+jZ6nIil12kM1k+xnvaDL1UvFyHyMfDlpQWWk729H3Bejo0Flo1geEn5WISEgKOktMCyLtAmkhPN+GrFFWBsi3KpCAkF33aBiT+U2opxLv20SuF+xJi6PDsBTFIiGiEyfSi6xelrZkDyObugpgLbNAEdglmcDeD9sKMRIs9eG8TbgikzIGNuu/WT0NTSIU7nYJtDz0ZI8DjYWy6neOsrBcF/0SdrssYdM9F1EeYiDvxRfjxCZOAouQjzvL99U97zrkGdQ/dkQbn7Hg5WAiDwoiiEyOPk4Ms2FlhCuqco5EIDQGFZ11CTIJSCQ/upQkk0+IT7/As2TreGPFdMWPNDb5pm/WxYuTgWHN8HID0VPiE9a+HA/b46cXw4ZQbCPEJ3V1iONBPzPAmORQAiP2UoMR4GN+dYI/jEhy/fFBf+kEoV+orCdzoHmETTT8GxBECMooOT6MDghh+vce5/bOPNVkXXHlG80Fcs3om+bovnbgYsAqD+1KHECD7mwDq/SSzdNBm9LwwZBtUK3V3hu+5cwSTMZuA3g+EmcMSqvlOiBy4w/j7nQhkE/5sbp1hOqL3DiBS6u8K/wmJK9t4AE88D50M4hKEMfAAY4gAkAHCAwxLRUCQ0l54/dQJoBkcbGDsH7j/FwD7jfnbc12D+eNO3I/uM6v8D0CZ4cbPsuwUAAAAASUVORK5CYII=';
+// PNG intégré pour le raccourci iOS, exporté depuis assets/bento-sync-app-icon.svg.
+const APP_ICON_PNG_BASE64 = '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';
 
 function appIconResponse(method) {
   const binary = atob(APP_ICON_PNG_BASE64);
@@ -284,10 +275,10 @@ function escapeHTML(s) {
 function documentHTML(title, content, isLogin) {
   return '<!doctype html><html lang="fr"><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width,initial-scale=1">' +
-    '<link rel="icon" type="image/svg+xml" href="/brand/project-os-mark.svg">' +
-    '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">' +
+    '<link rel="icon" type="image/svg+xml" href="/brand/bento-sync-mark.svg">' +
+    '<meta name="apple-mobile-web-app-title" content="Bento Sync"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">' +
     '<meta name="robots" content="noindex,nofollow,noarchive"><title>' +
-    escapeHTML(title) + ' — Project OS</title><style>' + css + '</style></head>' +
+    escapeHTML(title) + ' — Bento Sync</title><style>' + css + '</style></head>' +
     '<body' + (isLogin ? ' class="loginpage"' : '') + '>' + content + '</body></html>';
 }
 
@@ -303,18 +294,18 @@ function htmlResponse(body, status, extraHeaders) {
 
 function loginHTML(error) {
   return documentHTML("Accès privé", '<main class="login">' +
-    '<div class="brand">' + brandMark(true) + 'Project OS</div>' +
-    '<div class="login-hero"><span class="mini-label">Bento Console / Tableau de bord</span>' +
+    '<div class="brand">' + brandMark(true) + 'Bento Sync</div>' +
+    '<div class="login-hero"><span class="mini-label">Tableau de bord</span>' +
     '<h1>Bienvenue.</h1><p>Tous tes projets. Une seule vue.</p></div>' +
     '<section class="card"><div class="eyebrow">Accès privé / iPad 2</div>' +
     (error ? '<p class="error" role="alert">Code incorrect. Réessaie.</p>' : '') +
     '<form action="/login" method="post"><label for="code">Code d’accès à 6 chiffres</label>' +
     '<input id="code" name="code" type="password" inputmode="numeric" pattern="[0-9]{6}" required maxlength="6" autocomplete="off" spellcheck="false" placeholder="••••••">' +
-    '<button type="submit">Ouvrir Project OS &rarr;</button></form>' +
+    '<button type="submit">Ouvrir Bento Sync &rarr;</button></form>' +
     '<p class="muted" style="margin:15px 0 0">Pas de connexion ChatGPT nécessaire pour consulter les projets.</p>' +
     '<p class="muted" style="margin:12px 0 0">Si cette fenêtre reste sur la connexion, ' +
     '<a href="/" target="_blank" rel="noopener noreferrer">ouvre le Site dans un nouvel onglet</a> et saisis le code à nouveau.</p></section>' +
-    '<p class="footer">Project OS V0.11 · Safari iOS 9 · Accès protégé</p></main>', true);
+    '<p class="footer">Bento Sync V0.11 · Safari iOS 9 · Accès protégé</p></main>', true);
 }
 
 function navbar(id) {
@@ -328,13 +319,13 @@ function navbar(id) {
 
 function shell(title, id, content) {
   return documentHTML(title, '<div class="wrap"><div class="console"><header class="top">' +
-    '<div class="brand">' + brandMark(true) + 'Project OS</div>' +
-    '<span class="topnote">BENTO CONSOLE / V0.11</span>' +
+    '<div class="brand">' + brandMark(true) + 'Bento Sync</div>' +
+    '<span class="topnote">V0.11</span>' +
     '<div class="topright"><form action="/logout" method="post"><button type="submit">Déconnexion</button></form></div>' +
     '</header>' +
     '<main id="content">' + content +
     (id === 'home' ? '' : navbar(id)) +
-    '<p class="footer">Project OS V0.11 / Bento Console &nbsp;·&nbsp; Safari iOS 9 &nbsp;·&nbsp; Sans JavaScript navigateur</p>' +
+    '<p class="footer">Bento Sync V0.11 &nbsp;·&nbsp; Safari iOS 9 &nbsp;·&nbsp; Sans JavaScript navigateur</p>' +
     '</main></div></div>', false);
 }
 
@@ -374,7 +365,7 @@ function progressStrips(milestones) {
 function projectTile(p, snapshot) {
   const live = Boolean(snapshot);
   const done = live ? snapshot.milestones.filter(function(m) {return m.status === 'done';}).length : 0;
-  const next = live ? snapshot.next_action : (p.id === 'atlas' ? 'Actualiser depuis ChatGPT pour afficher la première action.' : p.next);
+  const next = live ? snapshot.next_action : (p.id === 'atlas' ? 'Envoyer la première synthèse depuis ChatGPT.' : p.next);
   const shade = p.id === 'atlas' ? 'blue' : p.id === 'canopee' ? 'orange' : p.id === 'escale' ? 'yellow' : p.id === 'boussole' ? 'red' : 'purple';
   const pending = attentionCount(snapshot);
   return '<div class="tile-col"><a class="project-tile ' + shade + '" href="/p/' + p.id + '">' +
@@ -383,7 +374,7 @@ function projectTile(p, snapshot) {
     '<span class="tile-arrow" aria-hidden="true"></span></div>' +
     '<div class="tile-main">' +
     (live ? '<div class="tile-progress">' + done + '<small> / ' + snapshot.milestones.length + '</small></div>' +
-      '<div class="tile-progress-label">Jalons terminés</div>' +
+      '<div class="tile-progress-label">' + (done === 1 ? 'Jalon terminé' : 'Jalons terminés') + '</div>' +
       '<div class="tile-attention">' + (pending ? '<span class="attention-dot"></span>' + pending + ' point' + (pending > 1 ? 's' : '') + ' à suivre' : 'Aucun blocage déclaré') + '</div>' :
       '<div class="tile-progress">—</div><div class="tile-progress-label">À synchroniser <span class="tile-demo">' + (p.id === 'atlas' ? 'SANS DONNÉES' : 'EXEMPLE') + '</span></div>') +
     '</div>' + progressStrips(live ? snapshot.milestones : []) +
@@ -403,8 +394,8 @@ function overview(snapshots, didRefresh) {
     '<div class="page-head"><div class="page-copy"><div class="eyebrow">Tableau de bord / Vue d’ensemble</div>' +
     '<h1>Mes projets<span style="color:#ffd728">.</span></h1>' +
     '<p class="lead">L’essentiel en un coup d’œil. Le détail si tu en as besoin.</p></div>' +
-    '<div class="page-actions"><a class="button" href="/?refresh=1">&#8635; Refresh</a></div></div>' +
-    (didRefresh ? '<div class="notice ok" role="status">Refresh effectué : dernière version disponible relue sur le serveur.</div>' : '') +
+    '<div class="page-actions"><a class="button" href="/?refresh=1">&#8635; Actualiser</a></div></div>' +
+    (didRefresh ? '<div class="notice ok" role="status">Actualisation effectuée : dernière version disponible relue sur le serveur.</div>' : '') +
     '<div class="dashboard-stats"><div class="dashboard-stat"><strong>0' + projects.length + '</strong><span>projets suivis</span></div>' +
     '<div class="dashboard-stat"><strong class="warn">0' + attentionProjects + '</strong><span>avec points à suivre</span></div>' +
     '<div class="dashboard-stat"><strong>0' + liveCount + '</strong><span>synchronisés</span></div></div>' +
@@ -447,15 +438,15 @@ function liveDetail(p, snapshot, didRefresh) {
     '<a class="detail-back" href="/">&larr; Tous les projets</a>' +
     '<div class="page-head project-head"><div class="page-copy"><div class="eyebrow">Fiche projet / Lecture rapide</div><h1>' + escapeHTML(p.name) + '<span style="color:' + p.color + '">.</span></h1>' +
     '<p class="lead">' + escapeHTML(p.description) + '</p></div>' +
-    '<div class="page-actions"><a class="button" href="/p/' + p.id + '?refresh=1">&#8635; Refresh</a></div></div>' +
-    (didRefresh ? '<div class="notice ok" role="status"><strong>Refresh effectué.</strong> Dernier état disponible relu sur le serveur : ' + escapeHTML(formatDateFr(snapshot.as_of)) + '.</div>' : '') +
+    '<div class="page-actions"><a class="button" href="/p/' + p.id + '?refresh=1">&#8635; Actualiser</a></div></div>' +
+    (didRefresh ? '<div class="notice ok" role="status"><strong>Actualisation effectuée.</strong> Dernier état disponible relu sur le serveur : ' + escapeHTML(formatDateFr(snapshot.as_of)) + '.</div>' : '') +
     '<div class="project-meta"><span class="stat-pill"><span class="point"></span>' + (blockerCount ? blockerCount + ' point' + (blockerCount > 1 ? 's' : '') + ' à suivre' : 'Aucun blocage déclaré') + '</span>' +
     '<span class="stat-pill">État au ' + escapeHTML(formatDateFr(snapshot.as_of)) + '</span></div>' +
     '<div class="detail-grid"><div class="detail-left"><section class="hero-panel" style="background:' + p.color + '"><div class="tile-kicker">Priorité du moment</div>' +
     '<strong class="hero-action">' + escapeHTML(briefAction) + '</strong><p class="hero-caption">' + escapeHTML(compactText(snapshot.summary, 130)) + '</p>' +
     (briefAction !== snapshot.next_action ? '<a style="color:#111;font-size:13px;font-weight:900" href="#historique">Lire l’action complète &darr;</a>' : '') + '</section></div>' +
-    '<div class="detail-right"><div class="metric-panel panel-yellow"><span class="mini-label">Progression</span><div><strong class="metric-amount">' + done + ' / ' + snapshot.milestones.length + '</strong><span class="metric-label">jalons validés</span></div></div>' +
-    '<div class="metric-panel panel-orange"><div class="mini-label">À surveiller</div><strong class="metric-amount">' + blockerCount + '</strong><span class="metric-label">points signalés</span></div>' +
+    '<div class="detail-right"><div class="metric-panel panel-yellow"><span class="mini-label">Progression</span><div><strong class="metric-amount">' + done + ' / ' + snapshot.milestones.length + '</strong><span class="metric-label">' + (done === 1 ? 'jalon validé' : 'jalons validés') + '</span></div></div>' +
+    '<div class="metric-panel panel-orange"><div class="mini-label">À surveiller</div><strong class="metric-amount">' + blockerCount + '</strong><span class="metric-label">' + (blockerCount === 1 ? 'point signalé' : 'points signalés') + '</span></div>' +
     '<div class="metric-panel neutral"><div class="mini-label">Phase actuelle</div><div class="metric-note">' + escapeHTML(snapshot.phase) + '</div></div>' +
     '</div></div>' +
     '<div class="content-grid"><div class="content-col"><section class="card"><h2>En 3 points</h2>' +
@@ -465,7 +456,7 @@ function liveDetail(p, snapshot, didRefresh) {
     (previewSteps || '<li>Aucun jalon déclaré.</li>') + '</ol><a class="btn-inline" href="#historique">Voir le détail &darr;</a></section></div></div>' +
     '<h2 class="history-heading" id="historique">Historique et décisions</h2>' +
     '<div class="content-grid"><div class="content-col">' +
-    '<section class="card"><h2>Avancement / Timeline</h2><ol class="timeline">' + steps + '</ol></section>' +
+    '<section class="card"><h2>Avancement</h2><ol class="timeline">' + steps + '</ol></section>' +
     '<section class="card"><h2>Dernières évolutions</h2>' + items(snapshot.changes) + '</section>' +
     '<section class="card"><h2>Résumé détaillé</h2><p>' + escapeHTML(snapshot.summary) + '</p></section></div>' +
     '<div class="content-col">' +
@@ -481,8 +472,8 @@ function emptyAtlas(didRefresh) {
     '<a class="detail-back" href="/">&larr; Tous les projets</a>' +
     '<div class="page-head project-head"><div class="page-copy"><div class="eyebrow">Fiche projet / Lecture rapide</div><h1>Atlas<span style="color:#58bffa">.</span></h1>' +
     '<p class="lead">Un carnet de randonnée pour les sorties du week-end.</p></div>' +
-    '<div class="page-actions"><a class="button" href="/p/atlas?refresh=1">&#8635; Refresh</a></div></div>' +
-    (didRefresh ? '<div class="notice ok">Refresh reçu : aucune nouvelle synthèse sur le serveur.</div>' : '') +
+    '<div class="page-actions"><a class="button" href="/p/atlas?refresh=1">&#8635; Actualiser</a></div></div>' +
+    (didRefresh ? '<div class="notice ok">Actualisation demandée : aucune nouvelle synthèse sur le serveur.</div>' : '') +
     '<div class="project-meta"><span class="stat-pill">Non synchronisé</span></div>' +
     '<div class="detail-grid"><div class="detail-left"><section class="hero-panel panel-blue"><div class="tile-kicker">Priorité du moment</div>' +
     '<strong class="hero-action">En attente de la première synthèse</strong>' +
@@ -490,7 +481,7 @@ function emptyAtlas(didRefresh) {
     '<div class="detail-right"><div class="metric-panel panel-yellow"><div class="mini-label">Progression</div><div class="metric-note">—</div></div>' +
     '<div class="metric-panel panel-orange"><div class="mini-label">Points à suivre</div><div class="metric-note">Non renseignés</div></div>' +
     '<div class="metric-panel neutral"><div class="mini-label">Source</div><div class="metric-note">En attente</div></div></div></div>' +
-    '<div class="notice">La connexion à ChatGPT n’a pas encore fourni de données Atlas. Le bouton Refresh vérifie les données disponibles sans modifier le site.</div>' +
+    '<div class="notice">La connexion à ChatGPT n’a pas encore fourni de données Atlas. Le bouton Actualiser vérifie les données disponibles sans modifier le site.</div>' +
     '<a class="button dark" href="/">&larr; Vue d’ensemble</a>');
 }
 
@@ -499,8 +490,8 @@ function detail(p, didRefresh) {
     '<a class="detail-back" href="/">&larr; Tous les projets</a>' +
     '<div class="page-head project-head"><div class="page-copy"><div class="eyebrow">Fiche projet / Démonstration</div><h1>' + escapeHTML(p.name) + '<span style="color:' + p.color + '">.</span></h1>' +
     '<p class="lead">' + escapeHTML(p.description) + '</p></div>' +
-    '<div class="page-actions"><a class="button" href="/p/' + p.id + '?refresh=1">&#8635; Refresh</a></div></div>' +
-    (didRefresh ? '<div class="notice ok" role="status"><strong>Refresh reçu !</strong> Le serveur a renvoyé cette page. Ce projet utilise encore des données fictives.</div>' : '') +
+    '<div class="page-actions"><a class="button" href="/p/' + p.id + '?refresh=1">&#8635; Actualiser</a></div></div>' +
+    (didRefresh ? '<div class="notice ok" role="status"><strong>Actualisation demandée !</strong> Le serveur a renvoyé cette page. Ce projet utilise encore des données fictives.</div>' : '') +
     '<div class="project-meta"><span class="stat-pill">EXEMPLE / Non synchronisé</span></div>' +
     '<div class="detail-grid"><div class="detail-left"><section class="hero-panel" style="background:' + p.color + '"><div class="tile-kicker">Priorité du moment / Exemple</div>' +
     '<strong class="hero-action">' + escapeHTML(p.next) + '</strong><p class="hero-caption">Données de démonstration, en attente de la synthèse du projet.</p></section></div>' +
@@ -535,19 +526,19 @@ function constantCompare(a,b) {
   return n === 0;
 }
 async function signingKey(env) {
-  return crypto.subtle.importKey("raw",new TextEncoder().encode(env.PROJECT_OS_SESSION_KEY),{name:"HMAC",hash:"SHA-256"},false,["sign","verify"]);
+  return crypto.subtle.importKey("raw",new TextEncoder().encode(env.BENTO_SYNC_SESSION_KEY),{name:"HMAC",hash:"SHA-256"},false,["sign","verify"]);
 }
 async function issueCookie(env) {
   var expiry = String(Date.now() + 14*24*60*60*1000);
   var sig = await crypto.subtle.sign("HMAC",await signingKey(env),new TextEncoder().encode(expiry));
   // Partitioned sessions work inside modern ChatGPT preview iframes;
   // older Safari ignores the unfamiliar attributes and keeps first-party cookies.
-  return "project_os_session=" + expiry + "." + toHex(new Uint8Array(sig)) +
+  return "bento_sync_session=" + expiry + "." + toHex(new Uint8Array(sig)) +
     "; Path=/; Max-Age=1209600; HttpOnly; Secure; SameSite=None; Partitioned";
 }
 async function authorized(request,env) {
-  if (!env.PROJECT_OS_SESSION_KEY || !env.PROJECT_OS_PASSWORD_SHA256) return false;
-  var match = (request.headers.get("cookie") || "").match(/(?:^|;\s*)project_os_session=([^;]+)/);
+  if (!env.BENTO_SYNC_SESSION_KEY || !env.BENTO_SYNC_PASSWORD_SHA256) return false;
+  var match = (request.headers.get("cookie") || "").match(/(?:^|;\s*)bento_sync_session=([^;]+)/);
   if (!match) return false;
   var parts = match[1].split(".");
   if (parts.length !== 2 || !/^\d{13}$/.test(parts[0]) || !/^[a-f0-9]{64}$/.test(parts[1]) || Number(parts[0]) < Date.now()) return false;
@@ -581,7 +572,7 @@ function validateSnapshot(input, projectId) {
   projectId = projectId || "atlas"; // Compatibilité avec l'ancienne API Atlas.
   if (!input || typeof input !== "object" || Array.isArray(input) ||
       input.schema_version !== "1.0" || !PROJECT_IDS.includes(projectId) || input.project_id !== projectId) {
-    throw new Error("Format Project OS 1.0 / projet autorisé attendu.");
+    throw new Error("Format Bento Sync 1.0 / projet autorisé attendu.");
   }
   const asOf = checkText(input.as_of, 30, "as_of");
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(asOf) || !Number.isFinite(Date.parse(asOf))) {
@@ -669,8 +660,8 @@ function jsonResponse(payload, status) {
 function mcpOwnerAllowed(request, env) {
   const email = (request.headers.get("oai-authenticated-user-email") || "").trim().toLowerCase();
   const userId = (request.headers.get("oai-authenticated-user-id") || "").trim();
-  const ownerEmail = (env.PROJECT_OS_MCP_OWNER_EMAIL || "").trim().toLowerCase();
-  const ownerId = (env.PROJECT_OS_MCP_OWNER_USER_ID || "").trim();
+  const ownerEmail = (env.BENTO_SYNC_MCP_OWNER_EMAIL || "").trim().toLowerCase();
+  const ownerId = (env.BENTO_SYNC_MCP_OWNER_USER_ID || "").trim();
   return Boolean(email && userId && ownerEmail && email === ownerEmail && (!ownerId || userId === ownerId));
 }
 
@@ -705,7 +696,7 @@ const MCP_SNAPSHOT_SCHEMA = {
 const MCP_TOOLS = [
   {
     name: "update_project_status",
-    description: "Met à jour l'un des projets configurés (Atlas, Canopée, Escale, Boussole, Lanterne) dans Project OS depuis ChatGPT. Écrit uniquement le JSON de ce projet dans R2 sans modifier le site. Réservé au propriétaire vérifié du site.",
+    description: "Met à jour l'un des projets configurés (" + projects.map(p => p.name).join(", ") + ") dans Bento Sync depuis ChatGPT. Écrit uniquement le JSON de ce projet dans R2 sans modifier le site. Réservé au propriétaire vérifié du site.",
     inputSchema: {
       type: "object", additionalProperties: false,
       properties: {
@@ -717,7 +708,7 @@ const MCP_TOOLS = [
   },
   {
     name: "get_project_status",
-    description: "Lit la synthèse d'un projet configuré dans Project OS (R2), sans la modifier. Sans argument, lit Atlas pour compatibilité. Réservé au propriétaire vérifié du site.",
+    description: "Lit la synthèse d'un projet configuré dans Bento Sync (R2), sans la modifier. Sans argument, lit Atlas pour compatibilité. Réservé au propriétaire vérifié du site.",
     inputSchema: { type: "object", properties: {
       project_id: { type: "string", enum: PROJECT_IDS, description: "Identifiant du projet ; Atlas par défaut" }
     }, additionalProperties: false }
@@ -774,10 +765,27 @@ async function handleMcp(request, env) {
   return mcpToolResult(id,{ok:true,project_id:projectId,as_of:snapshot.as_of,milestones:snapshot.milestones.length});
 }
 
+// Resolve existing hosting secrets during migration. An explicit new value always wins.
+const legacyPrefix = "PROJECT_OS_";
+function hostingBindings(bindings) {
+  function setting(key) {
+    return bindings["BENTO_SYNC_" + key] ?? bindings[legacyPrefix + key];
+  }
+  return {
+    BUCKET: bindings.BUCKET,
+    BENTO_SYNC_SESSION_KEY: setting("SESSION_KEY"),
+    BENTO_SYNC_PASSWORD_SHA256: setting("PASSWORD_SHA256"),
+    BENTO_SYNC_MCP_OWNER_EMAIL: setting("MCP_OWNER_EMAIL"),
+    BENTO_SYNC_MCP_OWNER_USER_ID: setting("MCP_OWNER_USER_ID"),
+    BENTO_SYNC_UPDATE_TOKEN: setting("UPDATE_TOKEN")
+  };
+}
+
 export default {
-  async fetch(request,env) {
+  async fetch(request,bindings) {
+    const env = hostingBindings(bindings);
     var url = new URL(request.url), path = url.pathname;
-    if (path === '/brand/project-os-mark.svg' && (request.method === 'GET' || request.method === 'HEAD')) {
+    if (path === '/brand/bento-sync-mark.svg' && (request.method === 'GET' || request.method === 'HEAD')) {
       return new Response(request.method === 'HEAD' ? null : brandMark(false),{headers:{
         'content-type':'image/svg+xml; charset=utf-8',
         'cache-control':'public, max-age=86400','x-content-type-options':'nosniff'
@@ -789,9 +797,9 @@ export default {
     if (path === "/robots.txt") return new Response("User-agent: *\nDisallow: /\n",{headers:{"content-type":"text/plain"}});
     if (path === "/favicon.ico") return new Response(null,{status:204});
     if (request.method === "POST" && path === "/logout")
-      return redirect("/", "project_os_session=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=None; Partitioned");
+      return redirect("/", "bento_sync_session=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=None; Partitioned");
     if (request.method === "POST" && path === "/login") {
-      if (!env.PROJECT_OS_PASSWORD_SHA256 || !env.PROJECT_OS_SESSION_KEY)
+      if (!env.BENTO_SYNC_PASSWORD_SHA256 || !env.BENTO_SYNC_SESSION_KEY)
         return htmlResponse(documentHTML("Indisponible",'<main class="login"><div class="card">Code non configuré.</div></main>',true),503);
       const attempt = await attemptState(request, env);
       if (attempt && attempt.state.count >= 8) {
@@ -800,7 +808,7 @@ export default {
       if (!(request.headers.get("content-type") || "").includes("application/x-www-form-urlencoded"))
         return htmlResponse(loginHTML(true),400);
       var form = await request.formData(), entered = String(form.get("code") || "").trim();
-      if (!/^[0-9]{6}$/.test(entered) || !constantCompare(await digest(entered),env.PROJECT_OS_PASSWORD_SHA256)) {
+      if (!/^[0-9]{6}$/.test(entered) || !constantCompare(await digest(entered),env.BENTO_SYNC_PASSWORD_SHA256)) {
         await registerFailure(env, attempt);
         return htmlResponse(loginHTML(true),401);
       }
@@ -808,10 +816,10 @@ export default {
       return redirect("/",await issueCookie(env));
     }
     if (request.method === "POST" && path === "/internal/update/atlas") {
-      if (!env.BUCKET || !env.PROJECT_OS_UPDATE_TOKEN) return jsonResponse({error:"unavailable"},503);
+      if (!env.BUCKET || !env.BENTO_SYNC_UPDATE_TOKEN) return jsonResponse({error:"unavailable"},503);
       const bearer = request.headers.get("authorization") || "";
       const presented = bearer.indexOf("Bearer ") === 0 ? bearer.slice(7) : "";
-      if (!presented || !constantCompare(await digest(presented),await digest(env.PROJECT_OS_UPDATE_TOKEN))) {
+      if (!presented || !constantCompare(await digest(presented),await digest(env.BENTO_SYNC_UPDATE_TOKEN))) {
         return jsonResponse({error:"unauthorized"},401);
       }
       if (!(request.headers.get("content-type") || "").toLowerCase().includes("application/json")) {

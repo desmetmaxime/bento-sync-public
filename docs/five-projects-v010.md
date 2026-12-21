@@ -1,4 +1,6 @@
-# Project OS V0.10 — cinq fiches indépendantes
+# Bento Sync V0.10 — cinq fiches indépendantes
+
+> Note historique. Pour la version actuelle, voir le [tableau de bord v0.11](focus-dashboard-v011.md).
 
 Cette itération ajoute **Lanterne** à la liste fermée des projets. Les quatre fiches précédentes (Atlas, Canopée, Escale, Boussole) et leurs clés R2 ne changent pas.
 
@@ -8,9 +10,9 @@ Cette itération ajoute **Lanterne** à la liste fermée des projets. Les quatre
 | `canopee` | Orange | Newsletter |
 | `escale` | Jaune | Exposition photo |
 | `boussole` | Rouge | Club de marche |
-| `lanterne` | Violet | Court métrage |
+| `lanterne` | Violet | Projet cinéma |
 
-Pour chaque projet, la conversation dédiée peut envoyer `update_project_status({project_id, snapshot})`. L'iPad 2 relit les données au prochain **Refresh**, sans nouvelle publication du site. Un projet jamais synchronisé conserve la mention **EXEMPLE**. Un `get_project_status` sans argument conserve la valeur par défaut historique `atlas`.
+Pour chaque projet, la conversation dédiée peut envoyer `update_project_status({project_id, snapshot})`. L'iPad 2 relit les données au prochain appui sur **Actualiser**, sans nouvelle publication du site. Sans synthèse, la première carte affiche **Sans données** et les autres **Exemple**. Un `get_project_status` sans argument conserve la valeur par défaut historique `atlas`.
 
 ## Contraintes préservées
 

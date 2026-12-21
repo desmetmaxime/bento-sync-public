@@ -1,4 +1,6 @@
-# Project OS V0.6 — Bento Console
+# Bento Sync V0.6 — Interface
+
+> Note historique. Pour la version actuelle, voir le [tableau de bord v0.11](focus-dashboard-v011.md) et les [cinq projets](five-projects-v010.md).
 
 Refonte visuelle validée le 17 novembre 2026, inspirée de widgets à contour noir épais et à aplats vifs.
 
@@ -17,12 +19,12 @@ Refonte visuelle validée le 17 novembre 2026, inspirée de widgets à contour n
 - Mise en page par blocs et `float`, sans CSS Grid ni dépendance moderne incompatible avec Safari iOS 9.
 - Code PIN à six chiffres, session signée, limitation des tentatives et déconnexion identiques à la V0.5.
 - Route d'écriture historique, R2, format JSON, `/mcp`, `update_project_status` et `get_project_status` inchangés.
-- Refresh relit les informations serveur ; ajouté aussi à la page d'accueil.
+- Le bouton **Actualiser** relit les données du serveur depuis la fiche ou l’accueil.
 - Styles adaptatifs : paysage 1024 × 768 prioritaire, portrait 768 × 1024, petite largeur en colonne unique.
 - États de jalons exprimés par une couleur **et** un libellé, grandes cibles tactiles, hiérarchie simple pour faciliter la lecture.
 
 ## Vérification
 
-- `node tests/smoke.mjs` couvre le design HTML, le PIN, les droits MCP, R2 et Refresh.
+- `node tests/smoke.mjs` couvre le design HTML, le PIN, les droits MCP, R2 et le bouton **Actualiser**.
 - `bash scripts/build.sh` et `node scripts/validate-artifact.mjs` valident le Worker à publier.
 - Le service de prévisualisation Sites ne prend pas en charge ce dépôt Worker ESM dépourvu de `scripts.dev` / `static.directory`. Ne pas interpréter l'absence de prévisualisation automatisée comme un test visuel Safari iOS 9.

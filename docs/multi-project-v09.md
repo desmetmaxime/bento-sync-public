@@ -1,4 +1,6 @@
-# Project OS V0.9 — Synchronisation multi-projets
+# Bento Sync V0.9 — Synchronisation multi-projets
+
+> Note historique. Pour la version actuelle, voir le [tableau de bord v0.11](focus-dashboard-v011.md) et les [cinq projets](five-projects-v010.md).
 
 Le même site et le même stockage R2 gèrent désormais les quatre fiches déjà visibles :
 
@@ -9,11 +11,11 @@ Le même site et le même stockage R2 gèrent désormais les quatre fiches déj�
 
 ## Parcours
 
-1. Depuis une conversation ChatGPT connectée au plugin **Project OS — iPad 2**, lire la fiche par `get_project_status` avec `project_id`.
+1. Depuis une conversation ChatGPT connectée au plugin **Bento Sync**, lire la fiche par `get_project_status` avec `project_id`.
 2. Construire un `snapshot` structuré **1.0** avec le bon `project_id`, un horodatage ISO et les champs existants.
 3. Écrire par `update_project_status({project_id, snapshot})`.
 4. Relire la même fiche pour vérifier l'enregistrement.
-5. Sur l'iPad 2, toucher **Refresh** puis ouvrir le projet. Aucun redéploiement n'est nécessaire pour les données.
+5. Sur l'iPad 2, toucher **Actualiser** puis ouvrir le projet. Aucun redéploiement n'est nécessaire pour les données.
 
 `get_project_status` sans argument continue de lire Atlas. L'ancien endpoint `POST /internal/update/atlas` continue d'accepter **uniquement** le JSON Atlas. Les données Atlas existantes restent à leur clé `project-states/atlas.json`.
 
@@ -30,6 +32,6 @@ Le même site et le même stockage R2 gèrent désormais les quatre fiches déj�
 
 Aucun JavaScript navigateur. Le HTML serveur et les flottants CSS de la V0.8 restent inchangés. L'ensemble peut être consulté sous Safari iOS 9.
 
-## Prochaine itération
+## Évolution
 
-Tester Canopée depuis ChatGPT avec une fiche sourcée, puis valider l'affichage depuis le bouton Refresh de l'iPad. Lanterne pourra être ajouté ensuite comme projet distinct, sans réutiliser une fiche existante.
+La [version suivante](five-projects-v010.md) a ajouté la cinquième fiche.

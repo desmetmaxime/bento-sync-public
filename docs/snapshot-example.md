@@ -1,9 +1,11 @@
-# Project OS — Contrat Suivi / Atlas (V0.4)
+# Bento Sync — Contrat Suivi / Atlas (V0.4)
+
+> Note historique. Pour la version actuelle, voir le [tableau de bord v0.11](focus-dashboard-v011.md) et les [cinq projets](five-projects-v010.md).
 
 ## Objectif
 
 La conversation **Atlas — Suivi** est la référence pour l'état du projet.
-Elle produit un fichier `atlas.json`. Project OS affiche cet état tel quel et ne
+Elle produit un fichier `atlas.json`. Bento Sync affiche cet état tel quel et ne
 déduit pas la progression à partir des dates, commits ou informations anciennes.
 
 Le dashboard n'interroge pas directement ChatGPT. Dans cette V0.4, le fichier peut
@@ -12,7 +14,7 @@ Le dashboard n'interroge pas directement ChatGPT. Dans cette V0.4, le fichier pe
 
 ## Prompt à transmettre à Suivi
 
-> Prépare un export Project OS de l'état réel d'Atlas au format JSON strict.
+> Prépare un export Bento Sync de l'état réel d'Atlas au format JSON strict.
 > Tiens compte des décisions et validations les plus récentes accessibles depuis
 > cette conversation. Ne transforme pas une proposition, un développement non
 > vérifié ou une tâche planifiée en jalon terminé. Si l'information n'est pas
@@ -21,7 +23,7 @@ Le dashboard n'interroge pas directement ChatGPT. Dans cette V0.4, le fichier pe
 > Distingue les jalons terminés, en cours, à venir et bloqués.
 > Remplis le contrat ci-dessous sans ajouter d'explications autour du JSON,
 > puis enregistre le fichier `atlas.json` dans le dossier Google Drive
-> « Project OS » si cette action est disponible dans la conversation.
+> « Bento Sync » si cette action est disponible dans la conversation.
 > Sinon, fournis le fichier pour transfert.
 
 ## Contrat JSON 1.0
@@ -57,7 +59,7 @@ Le dashboard n'interroge pas directement ChatGPT. Dans cette V0.4, le fichier pe
 
 Statuts autorisés : `done`, `in_progress`, `todo`, `blocked`.
 Les listes `changes`, `decisions` et `blockers` doivent être des tableaux, même vides.
-La date `as_of` indique le moment de la synthèse, pas la date du clic Refresh.
+La date `as_of` indique le moment de la synthèse, pas la date du clic Actualiser.
 Conserver les identifiants de jalons d'une version à l'autre.
 
 ## Critères de validation du premier test
@@ -66,4 +68,4 @@ Conserver les identifiants de jalons d'une version à l'autre.
 2. Affichage de la date réelle de la synthèse.
 3. Affichage des jalons, décisions, changements et blocages.
 4. Modification du JSON sur le serveur.
-5. Clic Refresh sur l'iPad : le nouvel état apparaît sans publication du Site.
+5. Clic Actualiser sur l'iPad : le nouvel état apparaît sans publication du Site.
