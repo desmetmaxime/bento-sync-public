@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 134" role="img" aria-label="Logo complet Project OS pour fond sombre">
+  <title>Project OS — logotype Bento</title>
+  <g transform="translate(0 5)">
+    <g fill="#080808">
+      <rect x="2" y="2" width="38" height="120" rx="14"/>
+      <rect x="29" y="2" width="81" height="72" rx="19"/>
+      <rect x="29" y="63" width="62" height="40" rx="15"/>
+    </g>
+    <rect x="10" y="10" width="23" height="27" rx="7" fill="#FFD728"/>
+    <rect x="10" y="46" width="23" height="27" rx="7" fill="#FF972E"/>
+    <rect x="10" y="82" width="23" height="31" rx="7" fill="#FF5236"/>
+    <rect x="41" y="10" width="61" height="54" rx="15" fill="#58BFFA"/>
+    <rect x="41" y="72" width="42" height="23" rx="9" fill="#58BFFA"/>
+  </g>
+  <text x="140" y="96" font-family="Arial,Helvetica,sans-serif" font-size="88" font-weight="900" letter-spacing="-2" fill="#FFFFFF">PROJECT OS</text>
+</svg>

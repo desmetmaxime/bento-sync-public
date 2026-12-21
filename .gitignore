@@ -1,0 +1,10 @@
+dist/
+site.tar.gz
+.openai/hosting.json
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+.wrangler/
+node_modules/
+.DS_Store
