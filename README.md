@@ -2,17 +2,19 @@
 
 # Bento Sync
 
-**A second life for an old iPad.**
+**A low-tech way to keep track of the projects you build with AI.**
 
-I built Bento Sync around a 2011 iPad 2 and a question I kept asking whenever I switched projects: *Where did I leave off?*
+I kept losing track of decisions across AI chats. The original plan might be in one thread, feedback in another, and the decision to change course buried halfway down a third. Every time I switched projects, I had to piece the story back together.
 
-The iPad still had a good screen and a browser. That was enough for the job I had in mind. I wanted to set it on my desk, glance over at my projects, and know which one needed my attention without reopening a dozen conversations.
+So I gave my 2011 iPad 2 a new job. It still had a good screen and a working browser. Now I can glance at Bento Sync on my desk whenever I wonder, *Where did I leave off?*
+
+The idea was to keep the iPad useful with as little software as possible on the device. ChatGPT prepares the updates, the server turns them into a simple web page, and Safari on iOS 9 displays it.
 
 ## One card per project
 
-The dashboard, called **Project OS**, gives each project a color and a place on the screen. Each synced card shows completed milestones, open issues, and one next action. Tap a card to see what changed, which decisions are final, and what's still up in the air.
+The dashboard, called **Project OS**, gives each project its own color. Each synced card shows completed milestones, open issues, and one next action. Tap a card to see what changed and which decisions are final.
 
-For a photo exhibit, the card might say *Choose the twelve prints for the show.* That's the line I want to see on my desk. The reasoning behind it is one tap away.
+For example, the card for a photo exhibit might say *Choose the twelve prints for the show.* Tap it and you can see that the venue is booked, the wall space is limited, and the print deadline is Friday. You can get straight back to choosing photos.
 
 ## Built for Safari on iOS 9
 
