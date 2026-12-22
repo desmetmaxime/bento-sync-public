@@ -4,6 +4,10 @@
 
 **A low-tech way to keep track of the projects you build with AI.**
 
+![A black iPad 2 on an aluminum stand displaying four Bento Sync project cards in an artist’s studio](assets/demo/bento-sync-ipad-2.png)
+
+*AI-generated illustration of Bento Sync on a 2011 iPad 2 with fictional projects.*
+
 I kept losing track of decisions across AI chats. The original plan might be in one thread, feedback in another, and the decision to change course buried halfway down a third. Every time I switched projects, I had to piece the story back together.
 
 So I gave my 2011 iPad 2 a new job. It still had a good screen and a working browser. Now I can glance at Bento Sync on my desk whenever I wonder, *Where did I leave off?*
