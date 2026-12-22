@@ -4,6 +4,10 @@
 
 **A low-tech way to keep track of the projects you build with AI.**
 
+**[Try the interactive demo](https://desmetmaxime.github.io/bento-sync-public/demo/)** · [Download the alpha](https://github.com/desmetmaxime/bento-sync-public/releases/tag/v0.11.0-alpha.1) · [Roadmap](docs/roadmap.md) · [MIT license](LICENSE)
+
+Explore five fictional projects and simulate an update by tapping **Actualiser** (Refresh). No account, API key, or installation required.
+
 ![A black iPad 2 on an aluminum stand displaying four Bento Sync project cards in an artist’s studio](assets/demo/bento-sync-ipad-2.png)
 
 *AI-generated illustration of Bento Sync on a 2011 iPad 2 with fictional projects.*
@@ -69,11 +73,24 @@ Apple's [iPad model guide](https://support.apple.com/en-us/108043) and [iOS 9 re
 
 The iPad is a read-only display. The refresh button retrieves saved information. It doesn't start a new AI summary. A recurring update schedule is configured separately from this repository.
 
-## Try the sample projects
+## Try Bento Sync
 
 This repository contains the source for Bento Sync v0.11, five fictional sample projects, [design assets](docs/brand.md), and [development notes in French](docs/). The dashboard itself is in French. Live project updates, credentials, and the original deployment ID are excluded.
 
 The examples include a hiking journal, a community garden newsletter, a photo exhibit, a walking club, and a short film. To try the sync workflow, start with the [sample project update](docs/snapshot-example.md) for Atlas. Use a separate bucket for your own data.
+
+### Try it locally without a cloud account
+
+Clone the public repository, then generate and serve the same static demo. You need Node.js 24 and Python 3.
+
+```sh
+git clone https://github.com/desmetmaxime/bento-sync-public.git
+cd bento-sync-public
+node scripts/build-demo.mjs
+python3 -m http.server 8080 --bind 127.0.0.1 --directory docs
+```
+
+Open [localhost:8080/demo/](http://localhost:8080/demo/) to explore the fictional projects. The demo simulates a saved update and does not connect to ChatGPT or R2.
 
 ### Run the checks
 
@@ -96,6 +113,12 @@ Existing installations can keep their previous environment variables during migr
 - Configure `BENTO_SYNC_PASSWORD_SHA256` (the lowercase SHA-256 hex digest of the six-digit viewing PIN) and `BENTO_SYNC_SESSION_KEY` (an independent secret) in the hosting environment.
 - For MCP, set `BENTO_SYNC_MCP_OWNER_EMAIL` and optionally `BENTO_SYNC_MCP_OWNER_USER_ID`. The [Worker](worker/index.js) relies on Sites to authenticate requests and supply verified identity headers. Keep `/mcp` behind that trusted gateway.
 - Leave `BENTO_SYNC_UPDATE_TOKEN` unset unless you need the legacy Atlas update route. See the [sync notes](docs/mcp-sync-v05.md) and [dashboard design](docs/focus-dashboard-v011.md) for details.
+
+## Roadmap & feedback
+
+See the [public roadmap](docs/roadmap.md) for easier setup, an English interface, configurable projects, and real-device testing. If you have an older iPad, [share your compatibility results](https://github.com/desmetmaxime/bento-sync-public/issues) with the model and OS version.
+
+If Bento Sync is useful to you, consider **starring this repository** to follow the project.
 
 ## License
 
